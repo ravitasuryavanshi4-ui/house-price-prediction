@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Predict House Price</title>
+<style>
+body{font-family:Arial;background:#eef2f7;margin:0;padding:20px}
+.main{display:flex;gap:20px;max-width:1100px;margin:auto}
+.left{background:white;padding:20px;border-radius:12px;width:220px}
+.right{background:white;padding:25px;border-radius:12px;flex:1}
+input,select{width:100%;padding:11px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
+.btn{background:#0b5ed7;color:white;padding:14px 25px;border:none;border-radius:8px;float:right;cursor:pointer;font-size:16px}
+label{font-weight:bold;font-size:14px}
+</style>
+</head>
+<body>
+<div class="main">
+<div class="left">
+<h3>📍 Location</h3>
+<p>City</p>
+<p>🏠 Overview</p>
+<p>📈 Predictions</p>
+<p>🔖 Saved</p>
+<p>⚖️ Compare</p>
+<p>ⓘ Support</p><br>
+<div style="background:#e0f0ff;padding:10px;border-radius:8px">ⓘ Tip: City select karo, price usi hisab se aayega</div>
+</div>
+
+<div class="right">
+<h1>Predict House Price</h1>
+<p>Enter the property details to estimate the market price.</p>
+<form action="/predict" method="POST">
+
+<div class="grid">
+<div>
+<label>📍 Location / City - 20 Cities</label>
+<select name="city">
+<option>Mumbai</option><option>Delhi</option><option>Bengaluru</option>
+<option>Hyderabad</option><option>Chennai</option><option>Pune</option>
+<option>Kolkata</option><option>Ahmedabad</option><option>Jaipur</option>
+<option>Lucknow</option><option>Kanpur</option><option>Indore</option>
+<option>Bhopal</option><option>Patna</option><option>Nagpur</option>
+<option>Surat</option><option>Vadodara</option><option>Chandigarh</option>
+<option>Dehradun</option><option>Noida</option>
+</select>
+</div>
+
+<div>
+<label>🏠 House Quality</label>
+<select name="quality">
+<option>Good</option>
+<option>Excellent</option>
+<option>Normal</option>
+<option>Premium</option>
+<option>Luxury</option>
+</select>
+</div>
+
+<div>
+<label>📐 Total Area (sq ft) - 15 Options</label>
+<select name="area">
+<option>500 sq ft - 1 BHK Small</option>
+<option>800 sq ft - 2 BHK</option>
+<option>1000 sq ft - 2 BHK Big</option>
+<option>1200 sq ft - 3 BHK</option>
+<option>1500 sq ft - 3 BHK Big</option>
+<option>1800 sq ft - 4 BHK</option>
+<option>2000 sq ft - 4 BHK Big</option>
+<option>2500 sq ft - 5 BHK</option>
+<option>3000 sq ft - Villa</option>
+<option>3500 sq ft - Big Villa</option>
+<option>4000 sq ft - Luxury Villa</option>
+<option>5000 sq ft - Farm House</option>
+<option>6000 sq ft - Big Farm House</option>
+<option>8000 sq ft - Mansion</option>
+<option>10000 sq ft - Palace / Big Mansion</option>
+</select>
+</div>
+
+<div>
+<label>🛏️ Bedrooms - 1 to 20</label>
+<select name="bedrooms">
+<option>1 Bedroom</option><option>2 Bedrooms</option><option>3 Bedrooms</option>
+<option>4 Bedrooms</option><option>5 Bedrooms</option><option>6 Bedrooms</option>
+<option>7 Bedrooms</option><option>8 Bedrooms</option><option>9 Bedrooms</option>
+<option>10 Bedrooms</option><option>11 Bedrooms</option><option>12 Bedrooms</option>
+<option>13 Bedrooms</option><option>14 Bedrooms</option><option>15 Bedrooms</option>
+<option>16 Bedrooms</option><option>17 Bedrooms</option><option>18 Bedrooms</option>
+<option>19 Bedrooms</option><option>20 Bedrooms</option>
+</select>
+</div>
+
+<div>
+<label>🛁 Bathrooms - 1 to 20</label>
+<select name="bathrooms">
+<option>1 Bathroom</option><option>2 Bathrooms</option><option>3 Bathrooms</option>
+<option>4 Bathrooms</option><option>5 Bathrooms</option><option>6 Bathrooms</option>
+<option>7 Bathrooms</option><option>8 Bathrooms</option><option>9 Bathrooms</option>
+<option>10 Bathrooms</option><option>11 Bathrooms</option><option>12 Bathrooms</option>
+<option>13 Bathrooms</option><option>14 Bathrooms</option><option>15 Bathrooms</option>
+<option>16 Bathrooms</option><option>17 Bathrooms</option><option>18 Bathrooms</option>
+<option>19 Bathrooms</option><option>20 Bathrooms</option>
+</select>
+</div>
+
+<div>
+<label>🍳 Kitchen</label>
+<select name="kitchen">
+<option>Modular Kitchen</option>
+<option>Normal Kitchen</option>
+<option>Open Kitchen</option>
+<option>Italian Kitchen</option>
+</select>
+</div>
+
+<div>
+<label>🍽️ Dining Hall</label>
+<select name="dining">
+<option>Yes - Dining Hall Hai</option>
+<option>No - Dining Hall Nahi Hai</option>
+<option>Small Dining Area</option>
+<option>Big Dining Hall</option>
+</select>
+</div>
+
+<div>
+<label>🏢 Floor</label>
+<select name="floor">
+<option>Ground Floor</option><option>1st Floor</option><option>2nd Floor</option>
+<option>3rd Floor</option><option>4th Floor</option><option>5th Floor</option>
+<option>6th Floor</option><option>7th Floor</option><option>8th Floor</option>
+<option>9th Floor</option><option>10th Floor</option>
+</select>
+</div>
+
+<div>
+<label>🚗 Parking</label>
+<select name="parking">
+<option>No Parking</option>
+<option>1 Car Parking</option>
+<option>2 Car Parking</option>
+<option>3+ Car Parking</option>
+<option>Bike Parking</option>
+<option>Covered Parking</option>
+</select>
+</div>
+
+<div>
+<label>🌇 Balcony</label>
+<select name="balcony">
+<option>1 Balcony</option>
+<option>2 Balcony</option>
+<option>3 Balcony</option>
+<option>No Balcony</option>
+</select>
+</div>
+
+<div>
+<label>🛋️ Furnished</label>
+<select name="furnished">
+<option>Unfurnished</option>
+<option>Semi-Furnished</option>
+<option>Fully Furnished</option>
+</select>
+</div>
+
+<div>
+<label>🧭 Facing</label>
+<select name="facing">
+<option>East Facing</option>
+<option>West Facing</option>
+<option>North Facing</option>
+<option>South Facing</option>
+</select>
+</div>
+
+</div>
+
+<p style="background:#e0f0ff;padding:12px;border-radius:8px">ⓘ Model uses location, area, bedrooms, bathrooms, kitchen, parking, dining hall sab kuch dekh ke price batayega.</p>
+<button class="btn" type="submit">✨ Owner & Buyer Details →</button>
+</form>
+</div>
+</div>
+</body>
+</html>

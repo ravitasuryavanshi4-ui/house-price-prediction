@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LoanTool - EMI Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;margin:0;background:#f0f2f5;width:100%}
+.top{background:white;padding:12px 40px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 5px #ddd}
+.box{max-width:1280px;width:100%;margin:auto;padding:20px;display:flex;gap:20px}
+.left{background:white;padding:25px;border-radius:15px;flex:1;box-shadow:0 4px 15px #ddd}
+.right{background:white;padding:25px;border-radius:15px;flex:1;box-shadow:0 4px 15px #ddd}
+.emi-box{background:#e8f0ff;padding:20px;border-radius:12px}
+.row{display:flex;justify-content:space-between;text-align:center}
+.big-emi{background:#dbeafe;padding:20px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;margin-top:15px}
+.bigbtn{background:#0b5ed7;color:white;padding:18px;width:100%;border:none;border-radius:10px;font-size:28px;font-weight:bold;cursor:pointer;margin-top:15px}
+.map-frame{width:100%;height:280px;border:0;border-radius:12px}
+.tag{background:#eee;padding:8px 12px;border-radius:20px;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="top">
+<h2>🏠 LoanTool</h2>
+<div>Home &nbsp; Calculator &nbsp; Map &nbsp; Help</div>
+<div><button style="padding:8px 15px;border-radius:8px;border:1px solid #ccc;background:white">Sign In</button></div>
+</div>
+
+<div class="box">
+
+<!-- LEFT - EMI -->
+<div class="left">
+<h1 style="margin:0">🧮 EMI Calculator</h1>
+<p>Loan 30 Lakh • Interest 8.5% • 20 years</p>
+<div class="emi-box">
+<div class="row">
+<div>Loan Amount<br><b style="font-size:20px">₹30 Lakh</b></div>
+<div>Interest Rate<br><b style="font-size:20px">8.5%</b></div>
+<div>Tenure<br><b style="font-size:20px">20 Years</b></div>
+</div>
+<div class="big-emi">
+<span style="font-size:18px">Monthly EMI</span>
+<b style="font-size:38px;color:#0b2a6b">₹25,093</b>
+</div>
+<p style="text-align:center;color:#555;margin-bottom:0">Loan 30 Lakh • 8.5% • 20 Years</p>
+</div>
+<br>
+<p>💡 <b>Note:</b> EMI calculation is based on selected loan amount, interest rate and tenure.</p>
+</div>
+
+<!-- RIGHT - LIVE MAP -->
+<div class="right">
+<h1 style="margin:0">📍 Map Location - {{ session.get('city','Lucknow') }}</h1>
+<p>Live location of selected city with nearby facilities.</p>
+
+<iframe class="map-frame" src="https://maps.google.com/maps?q={{ session.get('city','Lucknow') }}&z=13&output=embed"></iframe>
+
+<br><br>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+<span class="tag">🏫 School • 0.4 mi</span>
+<span class="tag">🏥 Hospital • 1.2 mi</span>
+<span class="tag">🚉 Station • 0.7 mi</span>
+</div>
+<br>
+<p style="text-align:center;color:#555">📍 {{ session.get('city','Lucknow') }}, India</p>
+</div>
+
+</div>
+
+<div style="max-width:1280px;margin:auto;padding:0 20px 20px">
+<form action="/emi" method="POST">
+<button class="bigbtn" type="submit">Predict Price →</button>
+</form>
+<p style="text-align:center;font-size:12px;color:#777">Estimates based on current market data</p>
+</div>
+
+</body>
+</html>
