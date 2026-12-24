@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, session, redirect, url_for
+from flask import Flask, render_template, render_template_string, request, session, redirect, url_for
 from datetime import date
 import os
 
@@ -60,7 +60,29 @@ def result():
 @app.route('/confirm', methods=['GET', 'POST'])
 def confirm():
     session['purchase_date'] = date.today().strftime('%d %B %Y')
-    return render_template('confirm.html')
+    return render_template_string("""
+    <body style="font-family:Arial;background:#f3f4f6;padding:40px">
+    <div style="max-width:760px;margin:auto;background:#fff;border-radius:14px;padding:36px;text-align:center;box-shadow:0 4px 24px rgba(0,0,0,.12)">
+    <div style="width:44px;height:44px;background:#16a34a;color:#fff;border-radius:8px;font-size:28px;line-height:44px;margin:auto">&#10003;</div>
+    <h1>Booking Confirmed!</h1>
+    <p>Your purchase is complete. The house is now sold and no longer available.</p>
+    <p>Booking ID<br><b style="background:#e0e7ff;padding:4px 14px;border-radius:6px">BK-{{ session.purchase_date[-4:] }}-87193</b></p>
+    <div style="display:flex;gap:28px;text-align:left;margin-top:28px">
+    <div><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600" style="width:300px;height:200px;object-fit:cover;border-radius:10px">
+    <div style="margin-top:8px">{{ session.city or 'Lucknow' }}</div></div>
+    <div style="flex:1"><h2>Buyer Details</h2>
+    <p><b>Buyer Name:</b> {{ session.buyer_name or session.name or '' }}</p>
+    <p><b>Phone:</b> {{ session.phone or session.buyer_phone or '' }}</p>
+    <p><b>Address:</b> {{ session.address or session.buyer_address or '' }}</p>
+    <p><b>Location:</b> {{ session.city or '' }}</p>
+    <p><b>Purchase Date:</b> {{ session.purchase_date }}</p>
+    <p><b>Purchase Price:</b> &#8377; {{ session.price_text }}</p>
+    <div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:8px;padding:12px">&#9888; <b>This house is no longer available</b><br>This property has been sold and removed from active listings.</div>
+    </div></div>
+    <p style="margin-top:26px"><a href="#" onclick="window.print()" style="background:#1e3a5f;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none">Download Receipt</a>
+    <a href="/" style="background:#e5e7eb;color:#111;padding:12px 22px;border-radius:8px;text-decoration:none">Back to Home</a></p>
+    </div></body>
+    """)
 
 @app.route('/<page>', methods=['GET', 'POST'])
 def any_page(page):
