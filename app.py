@@ -32,10 +32,6 @@ def buyer_owner():
         session['buyer_phone'] = request.form.get('buyer_phone')
         session['buyer_aadhar'] = request.form.get('buyer_aadhar')
         session['buyer_address'] = request.form.get('buyer_address')
-        session['owner_name'] = request.form.get('owner_name')
-        session['owner_phone'] = request.form.get('owner_phone')
-        session['owner_address'] = request.form.get('owner_address')
-        session['owner_aadhar'] = request.form.get('owner_aadhar')
         return render_template('construction.html')
     return render_template('buyer_owner.html')
 
