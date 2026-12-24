@@ -38,14 +38,14 @@ body{font-family:Arial;margin:0;background:#f5f5f5;width:100%}
 <h3 style="margin:5px 0">Your House Price Prediction is Ready</h3>
 <div style="display:flex;gap:20px;align-items:flex-start">
 <div>
-<h1 style="font-size:60px;margin:10px 0;color:#0a3d1a">Rs 45,00,000</h1>
-<p style="color:#555">Estimated Market Value • As of Oct 2024</p>
+<h1 style="font-size:60px;margin:10px 0;color:#0a3d1a">Rs {{ session.get('price_text', '45,00,000') }}</h1>
+<p style="color:#555">Estimated Market Value • As of Oct 2026</p>
 </div>
 <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500" style="width:320px;border-radius:12px;margin-left:auto">
 </div>
 
 <div class="mini">
-<div>📍 Location<br><b>{{ session.get('city','Pune') }}, Maharashtra</b></div>
+<div>📍 Location<br><b>{{ session.get('city','Pune') }}</b></div>
 <div>🏠 Property Details<br><b>{{ session.get('bedrooms','3 BHK') }} • {{ session.get('area','1200 sqft') }}</b></div>
 <div>🛡️ Confidence Score<br><b>92%</b></div>
 </div>
@@ -54,7 +54,7 @@ body{font-family:Arial;margin:0;background:#f5f5f5;width:100%}
 <div style="flex:1">
 <h3 style="margin:0">Price Breakdown & Insights</h3><br>
 <div style="display:flex;gap:20px">
-<div>📋 Estimated Range:<br><b>Rs 43,00,000 – Rs 47,00,000</b><br><span style="color:green">●●●●●●●●○○</span></div>
+<div>📋 Estimated Range:<br><b>Rs {{ session.get('price_low', '') }} – Rs {{ session.get('price_high', '') }}</b><br><span style="color:green">●●●●●●●●○○</span></div>
 <div>📈 Market Trend:<br><b>+5.2% YoY</b><br>Steady growth<br>in {{ session.get('city','Pune') }} area</div>
 </div>
 </div>
