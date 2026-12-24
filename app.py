@@ -68,7 +68,10 @@ def confirm():
     <p>Your purchase is complete. The house is now sold and no longer available.</p>
     <p>Booking ID<br><b style="background:#e0e7ff;padding:4px 14px;border-radius:6px">BK-{{ session.purchase_date[-4:] }}-87193</b></p>
     <div style="display:flex;gap:28px;text-align:left;margin-top:28px">
-    <div><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600" style="width:300px;height:200px;object-fit:cover;border-radius:10px">
+    <div><div style="position:relative;width:300px">
+    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600" style="width:300px;height:200px;object-fit:cover;border-radius:10px">
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);border:5px solid #dc2626;color:#dc2626;font-size:52px;font-weight:900;letter-spacing:4px;padding:2px 18px;border-radius:8px;background:rgba(255,255,255,.25)">SOLD</div>
+    </div>
     <div style="margin-top:8px">{{ session.city or 'Lucknow' }}</div></div>
     <div style="flex:1"><h2>Buyer Details</h2>
     <p><b>Buyer Name:</b> {{ session.buyer_name or session.name or '' }}</p>
@@ -80,8 +83,38 @@ def confirm():
     <div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:8px;padding:12px">&#9888; <b>This house is no longer available</b><br>This property has been sold and removed from active listings.</div>
     </div></div>
     <p style="margin-top:26px"><a href="#" onclick="window.print()" style="background:#1e3a5f;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none">Download Receipt</a>
+    <a href="/emi" style="background:#16a34a;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none">EMI Calculator</a>
     <a href="/" style="background:#e5e7eb;color:#111;padding:12px 22px;border-radius:8px;text-decoration:none">Back to Home</a></p>
     </div></body>
+    """)
+
+@app.route('/emi', methods=['GET', 'POST'])
+def emi():
+    return render_template_string("""
+    <body style="font-family:Arial;background:#f3f4f6;padding:40px">
+    <div style="max-width:560px;margin:auto;background:#fff;border-radius:14px;padding:36px;box-shadow:0 4px 24px rgba(0,0,0,.12)">
+    <h1 style="text-align:center">EMI Calculator</h1>
+    <p><b>House Price (&#8377;)</b><br><input id="price" type="number" value="{{ session.price or 4700000 }}" style="width:100%;padding:10px;margin-top:6px"></p>
+    <p><b>Down Payment (%)</b><br><input id="down" type="number" value="20" style="width:100%;padding:10px;margin-top:6px"></p>
+    <p><b>Interest Rate (% per year)</b><br><input id="rate" type="number" step="0.1" value="8.5" style="width:100%;padding:10px;margin-top:6px"></p>
+    <p><b>Loan Years</b><br><input id="years" type="number" value="20" style="width:100%;padding:10px;margin-top:6px"></p>
+    <button onclick="calc()" style="width:100%;background:#1e3a5f;color:#fff;padding:13px;border:0;border-radius:8px;font-size:16px">Calculate EMI</button>
+    <h2 id="out" style="text-align:center;color:#16a34a"></h2>
+    <p id="detail" style="text-align:center;color:#374151"></p>
+    <p style="text-align:center"><a href="/">Back to Home</a></p>
+    </div>
+    <script>
+    function calc(){
+      var p=+document.getElementById('price').value;
+      var loan=p*(1-document.getElementById('down').value/100);
+      var r=document.getElementById('rate').value/1200;
+      var n=document.getElementById('years').value*12;
+      var e=loan*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+      document.getElementById('out').innerText='Monthly EMI: \\u20B9 '+Math.round(e).toLocaleString('en-IN');
+      document.getElementById('detail').innerText='Loan Amount: \\u20B9 '+Math.round(loan).toLocaleString('en-IN')+' | Total Payable: \\u20B9 '+Math.round(e*n).toLocaleString('en-IN');
+    }
+    calc();
+    </script></body>
     """)
 
 @app.route('/<page>', methods=['GET', 'POST'])
